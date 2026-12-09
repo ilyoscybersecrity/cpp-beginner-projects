@@ -1,35 +1,33 @@
 #include <iostream>
-#include <cmath>
 using namespace std;
 
-int main(){
-  int a, b ;
- 
-int result1, result2, result3, result4, result5;
-cout << "please enter thhe first number : " ;
-cin >> a;
-cout << " please enter the second number : " ;
-cin >> b;
-result1 = a+b;
-result2 = a-b;
-result3 = a*b;
-result4 = a/b;
-result5 = a%b;
+int main() {
+    int a, b;
 
-if (b != 0) {
-    result4 = a / b;
-    cout << "Division: " << result4 << endl;
+    cout << "Enter the first integer: ";
+    if (!(cin >> a)) {
+        cout << "Invalid input. Please enter an integer.\n";
+        return 1;
+    }
+
+    cout << "Enter the second integer: ";
+    if (!(cin >> b)) {
+        cout << "Invalid input. Please enter an integer.\n";
+        return 1;
+    }
+
+    cout << "\n--- RESULTS ---\n";
+    cout << "Addition: " << a + b << endl;
+    cout << "Subtraction: " << a - b << endl;
+    cout << "Multiplication: " << a * b << endl;
+
+    if (b != 0) {
+        cout << "Division: " << static_cast<double>(a) / b << endl;
+        cout << "Remainder: " << a % b << endl;
+    } else {
+        cout << "Division: impossible (division by zero).\n";
+        cout << "Remainder: impossible (division by zero).\n";
+    }
+
+    return 0;
 }
-else {
-    cout << "Warning: You cannot divide by zero!" << endl;
-}
-
-cout << "your results :";
-cout << result1 << endl;
-cout << result2 << endl;
-cout << result3 << endl;
-cout << result4 << endl;
-cout << result5 << endl;
-
-return 0;
-     }
