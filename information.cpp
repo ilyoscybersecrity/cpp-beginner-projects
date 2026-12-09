@@ -1,79 +1,88 @@
-#include <iostream>
+#include <algorithm>
 #include <cmath>
+#include <iomanip>
+#include <iostream>
 #include <string>
 using namespace std;
 
-int main(){
-cout << " salom talaba hisobotiga hush kelibsiz ! "<< endl;
-string ism, familiya;
-int yosh ;
-double mat , ingliz , dast ;
-string guruh;
+int main() {
+    string ism, familiya, guruh;
+    int yosh;
+    char status;
+    double matematika, ingliz, dasturlash;
 
-double baho_yigindi, ortacha, eng_yuqori, eng_past, orta_sqr, orta_ildiz;
-char status;
-cout << " marhamat yoshingizni kiriting: " ;
-cin >> yosh ;
-cout<< " marhamat ismingizni kiriting: " ;
-cin >> ism;
-cout << " endi esa familyangizni kiriting : ";
-cin >> familiya ;
-cout << " guruh raqamingizni ham kiriting : " ;
-cin >> guruh;
-cout << " statusingizni ham kiriting : " ;
-cin >> status;
+    cout << "===== TALABA HISOBOTI =====\n";
 
-cout << " judayam soz, endi fanlardan olgan baholaringizni kiriting " ;
-cout << " marhamat matematikadan olgan bahoyingiz : " ;
-cin >> mat;
-cout << " ingiliz tilidan olgan bahoyingiz : " ;
-cin >>ingliz ;
-cout << " ohirgi dasturlash fanidan olgan bahoyingiz : " ;
-cin >> dast;
+    cout << "Ismingiz: ";
+    getline(cin, ism);
 
-baho_yigindi = mat+ingliz+dast ;
-ortacha = baho_yigindi/3 ;
-eng_yuqori = max(max(mat,ingliz),dast);
-eng_past  = min(min(mat,ingliz),dast);
-orta_sqr = pow(ortacha, 2);
-orta_ildiz= sqrt(ortacha);
+    cout << "Familiyangiz: ";
+    getline(cin, familiya);
 
-
-
-    cout << endl << endl<< endl<<"=========== TALABA NATIJALARI =========== "<< endl ;
-    cout << "sizning ismingiz :" << ism << "\n" ;
-    cout << " sizning familiyangiz : " << familiya << "\n";
-    cout << " sizning yoshingiz  : " << yosh << "\n";
-    cout << " sizning guruhingiz  : " << guruh << "\n";
-    cout << " sizning statusingiz  : " << status << "\n"<< endl << endl;
-  
-    cout << " matematika : " << mat << "\n";
-    cout << " ingliz tili : " << ingliz << "\n";
-    cout << " dasturlash : " << dast << "\n"<< endl<< endl;
-    
-    
-        cout << " umumiy natija : " << baho_yigindi<< endl ;
-        cout << " ortacha natija : " << ortacha<< endl ;
-        cout << " eng baland natija : " << eng_yuqori<< endl ;
-         cout << " eng minimal baho : " << eng_past << endl ;
-         cout << " ortacha baho kvadrati : " << orta_sqr << endl ;
-         cout << " ortacha baho ildizi : " << orta_ildiz << endl<< endl<< endl; ;
-       
-         
-         if (baho_yigindi >= 80 ){
-             
-    cout << " tabriklaymiz siz stipendiyaga tavsiya etildingiz "<< endl;
-     cout << " sizning stipendiyangiz = 500 000 uzs ";
+    cout << "Yoshingiz: ";
+    if (!(cin >> yosh) || yosh <= 0) {
+        cout << "Xato: yosh musbat butun son bo'lishi kerak.\n";
+        return 1;
     }
-    
-        else if( ortacha >=70 && ortacha <=79.99 ) {
-            cout << " sizning stipendiyangiz : 300 000 uzs";}
-        else if ( ortacha <=69) {
-            cout<< "afsuski balingiz yetarli emas! ";}
-    
-    
-            else {
-                cout << " notog'ri ma'lumot ";}
-                
-return 0;
-     }
+
+    cout << "Guruhingiz: ";
+    cin >> guruh;
+
+    cout << "Statusingiz (S - talaba, B - boshqasi): ";
+    cin >> status;
+
+    cout << "\nFanlardan olgan baholaringizni kiriting (0-100).\n";
+
+    cout << "Matematika: ";
+    if (!(cin >> matematika) || matematika < 0 || matematika > 100) {
+        cout << "Xato: baho 0 dan 100 gacha bo'lishi kerak.\n";
+        return 1;
+    }
+
+    cout << "Ingliz tili: ";
+    if (!(cin >> ingliz) || ingliz < 0 || ingliz > 100) {
+        cout << "Xato: baho 0 dan 100 gacha bo'lishi kerak.\n";
+        return 1;
+    }
+
+    cout << "Dasturlash: ";
+    if (!(cin >> dasturlash) || dasturlash < 0 || dasturlash > 100) {
+        cout << "Xato: baho 0 dan 100 gacha bo'lishi kerak.\n";
+        return 1;
+    }
+
+    const double jami = matematika + ingliz + dasturlash;
+    const double ortacha = jami / 3.0;
+    const double eng_yuqori = max({matematika, ingliz, dasturlash});
+    const double eng_past = min({matematika, ingliz, dasturlash});
+
+    cout << fixed << setprecision(2);
+    cout << "\n===== TALABA NATIJALARI =====\n";
+    cout << "Ism: " << ism << endl;
+    cout << "Familiya: " << familiya << endl;
+    cout << "Yosh: " << yosh << endl;
+    cout << "Guruh: " << guruh << endl;
+    cout << "Status: " << status << endl;
+
+    cout << "\nMatematika: " << matematika << endl;
+    cout << "Ingliz tili: " << ingliz << endl;
+    cout << "Dasturlash: " << dasturlash << endl;
+
+    cout << "\nJami ball: " << jami << " / 300" << endl;
+    cout << "O'rtacha ball: " << ortacha << endl;
+    cout << "Eng yuqori baho: " << eng_yuqori << endl;
+    cout << "Eng past baho: " << eng_past << endl;
+    cout << "O'rtacha baho kvadrati: " << pow(ortacha, 2) << endl;
+    cout << "O'rtacha baho ildizi: " << sqrt(ortacha) << endl;
+
+    cout << "\n===== STIPENDIYA NATIJASI =====\n";
+    if (ortacha >= 80) {
+        cout << "Tabriklaymiz! 500 000 UZS stipendiyaga tavsiya etildingiz.\n";
+    } else if (ortacha >= 70) {
+        cout << "Sizga 300 000 UZS stipendiya belgilanadi.\n";
+    } else {
+        cout << "Afsuski, stipendiya olish uchun balingiz yetarli emas.\n";
+    }
+
+    return 0;
+}
