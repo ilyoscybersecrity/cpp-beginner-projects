@@ -1,18 +1,42 @@
 # My C++ Learning Journey
 
-Hello! I'm learning C++ programming and building my skills step by step.
+Hello! I am learning C++ step by step and using this repository to practise programming fundamentals.
 
-## What I'm Learning
-- Variables and Data Types
-- Input and Output (`cin`, `cout`)
-- Conditional Statements (`if`, `else`)
-- Boolean Logic
-- Loops and Functions
+## Projects
 
-## My Goal
-To become a skilled programmer by practicing regularly and building real projects.
+| File | Description | Concepts practised |
+|---|---|---|
+| `calculator.cpp` | A basic integer calculator | Input/output, arithmetic, conditions, division-by-zero checks |
+| `information.cpp` | Student report and grade summary | Variables, strings, calculations, min/max, conditions |
+| `loginANDpassword` | A simple demonstration login check | Strings, comparisons, logical AND, if/else |
+| `random.cpp` | A number guessing game | Random numbers, input, conditions |
 
-## Languages
-- C++
+## Topics I Am Learning
 
-This repository contains my exercises, experiments, and beginner projects.
+- Variables and data types
+- Input and output (`cin`, `cout`)
+- Conditional statements (`if`, `else if`, `else`)
+- Boolean and logical operators
+- Loops
+- Functions and arrays (next learning goals)
+
+## How to Compile
+
+If a C++ compiler such as g++ is installed, open a terminal in this folder and compile a file:
+
+```bash
+g++ calculator.cpp -o calculator
+./calculator
+```
+
+On Windows, run the generated program as `calculator.exe`.
+
+Replace `calculator.cpp` with another source file name to compile a different exercise.
+
+## Important Security Note
+
+The login program is only a learning demonstration. Never store real passwords or secrets in source code or a public repository. Real applications need secure authentication and password hashing.
+
+## Goal
+
+My goal is to become a skilled programmer by practising regularly, understanding my mistakes, and building increasingly useful projects.
